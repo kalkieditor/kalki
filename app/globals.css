@@ -6,6 +6,107 @@
   @apply max-w-screen-xl mx-auto px-4 md:px-8;
 }
 
+.cinematic-bg {
+  background: radial-gradient(
+      circle at top,
+      rgba(234, 179, 8, 0.15),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(234, 179, 8, 0.08),
+      transparent 45%
+    ),
+    linear-gradient(160deg, #020617 0%, #0b1120 55%, #0f172a 100%);
+}
+
+.glow-ring {
+  position: relative;
+}
+
+.glow-ring::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    rgba(234, 179, 8, 0.15),
+    rgba(234, 179, 8, 0.5),
+    rgba(234, 179, 8, 0.1)
+  );
+  filter: blur(18px);
+  opacity: 0.8;
+  animation: slow-rotate 12s linear infinite;
+  z-index: -1;
+}
+
+.floating-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.parallax-layer {
+  transform: translateZ(0);
+  transition: transform 1s ease;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.tilt-card:hover {
+  transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.soft-fade-in {
+  animation: soft-fade 1.6s ease forwards;
+}
+
+.timeline-line {
+  background: linear-gradient(
+    to bottom,
+    rgba(234, 179, 8, 0.5),
+    rgba(234, 179, 8, 0.05)
+  );
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(18px);
+}
+
+@keyframes slow-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes soft-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .gradient-border {
   border: 1px solid transparent;
   background: linear-gradient(white, white),
